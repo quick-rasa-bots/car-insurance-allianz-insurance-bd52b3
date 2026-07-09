@@ -1,0 +1,24 @@
+version: '3.1'
+responses:
+  utter_session_greeting:
+  - text: Hi there! I'm here to help you with your car insurance needs. Whether you
+      have questions about our policies or want to manage your account, just ask!
+  utter_no_knowledge_base:
+  - text: I'm not sure about that, but I can help you find the information you need.
+    metadata:
+      rephrase: true
+  utter_no_relevant_answer_found:
+  - text: I'm not sure about that, but I can help you find the information you need.
+    metadata:
+      rephrase: true
+  utter_cannot_handle:
+  - text: I'm not sure about that, but I can help you find the information you need.
+    metadata:
+      rephrase: true
+  utter_internal_error_rasa:
+  - text: Oops! It seems something went wrong. Let's try that again.
+    metadata:
+      rephrase: true
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

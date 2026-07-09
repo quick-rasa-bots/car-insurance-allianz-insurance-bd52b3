@@ -1,0 +1,6 @@
+test_cases:
+- test_case: knowledge question routes to search
+  steps:
+  - user: What can you tell me about Car insurance | Allianz Insurance?
+    assertions:
+    - flow_started: pattern_search

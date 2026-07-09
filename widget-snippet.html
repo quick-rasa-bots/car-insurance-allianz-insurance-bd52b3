@@ -1,0 +1,29 @@
+<!--
+  quick-rasa chat widget for Car insurance | Allianz Insurance
+  Paste this into your site's HTML. Replace RASA_SERVER_URL with your deployed
+  Rasa server (the SocketIO endpoint, e.g. https://bot.yourdomain.com).
+  Colors/fonts below were auto-detected from https://www.allianz.co.uk/insurance/car-insurance.html.
+-->
+<script
+  type="module"
+  src="https://unpkg.com/@rasahq/chat-widget-ui/dist/rasa-chatwidget/rasa-chatwidget.esm.js"
+></script>
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/@rasahq/chat-widget-ui/dist/rasa-chatwidget/rasa-chatwidget.css"
+/>
+
+<style>
+  rasa-chatbot-widget {
+    --rasa-chatwidget-primary-color: #f86200;
+    --rasa-chatwidget-secondary-color: #122b54;
+    --rasa-chatwidget-background-color: #FFFFFF;
+    --rasa-chatwidget-text-color: #003781;
+    --rasa-chatwidget-font-family: "Allianz Neo", sans-serif;
+  }
+</style>
+
+<rasa-chatbot-widget
+  server-url="RASA_SERVER_URL"
+  title="Car insurance | Allianz Insurance Assistant"
+></rasa-chatbot-widget>

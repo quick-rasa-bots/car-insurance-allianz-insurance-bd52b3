@@ -1,0 +1,33 @@
+flows:
+  pattern_session_start:
+    description: Flow for starting the conversation.
+    nlu_trigger:
+    - intent: session_start
+    steps:
+    - action: utter_session_greeting
+  pattern_search:
+    description: Handle knowledge-based questions about the website.
+    steps:
+    - action: action_trigger_search
+  pattern_cannot_handle:
+    description: Repair failed command generation by answering from the site's knowledge
+      base.
+    steps:
+    - noop: true
+      next:
+      - if: context.reason is "cannot_handle_no_relevant_answer"
+        then:
+        - action: utter_no_relevant_answer_found
+          next: END
+      - if: context.reason is "cannot_handle_chitchat"
+        then:
+        - action: utter_cannot_handle
+          next: END
+      - else:
+        - action: action_trigger_search
+          next: END
+  pattern_completed:
+    description: A conversation step has completed.
+    steps:
+    - noop: true
+      next: END
